@@ -23,6 +23,7 @@
             this.score = 0;
             this.gameOver = false;
             this.spawnApple();
+            this.udar = 0;
         },
 
         spawnApple: function () {
@@ -47,12 +48,38 @@
         moveSnake: function () {
             this.direction = { ...this.nextDirection };
             const head = this.snake[0];
-            const newHead = {
+            let newHead = {
                 x: head.x + this.direction.x,
                 y: head.y + this.direction.y
             };
+
+            if (newHead.x < 0 || newHead.x >= this.COLS || newHead.y < 0 || newHead.y >= this.ROWS) {
+                
+
+                this.direction.x = - this.direction.x;
+                this.direction.y = - this.direction.y;
+                this.udar = this.snake.length;
+
+                this.nextDirection = {...this.direction };
+
+                
+
+
+                newHead = {
+                    x: head.x + this.direction.x,
+                    y: head.y + this.direction.y 
+                }
+                this.snake.unshift(newHead);
+                this.snake.pop();
+                return true;
+
+            }
+            
+
+
             this.snake.unshift(newHead);
             this.snake.pop();
+            return false;
         },
 
         growSnake: function () {
@@ -63,16 +90,17 @@
             const head = this.snake[0];
 
             
-            if (head.x < 0 || head.x >= this.COLS || head.y < 0 || head.y >= this.ROWS) {
-                return true;
-            }
+           
 
             
-            for (let i = 1; i < this.snake.length; i++) {
+            
+                for (let i = 1; i < this.snake.length; i++) {
                 if (this.snake[i].x === head.x && this.snake[i].y === head.y) {
                     return true;
                 }
             }
+            
+            
             return false;
         },
 
@@ -199,7 +227,9 @@
         update: function () {
             model.moveSnake();
 
-            if (model.checkCollision()) {
+            const wasBounce = model.moveSnake(); // Получаем true, если был разворот
+
+            if (!wasBounce && model.checkCollision()) {
                 model.gameOver = true;
                 view.showMessage('Игра окончена! Счёт: ' + model.score);
                 return;
