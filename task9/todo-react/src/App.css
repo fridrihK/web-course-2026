@@ -1,0 +1,116 @@
+
+.app {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+}
+
+.app h1 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.todo-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.todo-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+}
+
+.todo-form select,
+.todo-form button {
+    padding: 10px;
+}
+
+button {
+    cursor: pointer;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filters button {
+    padding: 8px 12px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    background: white;
+}
+
+.filters button.active {
+    background: #646cff;
+    color: white;
+}
+
+.todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.todo-item label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+.completed {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.delete-button {
+    padding: 6px 10px;
+    color: white;
+    background: #d9534f;
+    border: none;
+    border-radius: 4px;
+}
+
+.empty-message {
+    text-align: center;
+    color: gray;
+    padding: 20px;
+}
+
+@media (max-width: 550px) {
+    .todo-form {
+        flex-wrap: wrap;
+    }
+
+    .stats {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .filters {
+        flex-wrap: wrap;
+    }
+}
