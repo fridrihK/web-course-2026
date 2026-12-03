@@ -4,5 +4,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
     plugins: [react()],
-    base: '/web-course-2026/task8/',
+    base: '/web-course-2026/task9/',
 })
