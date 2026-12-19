@@ -11,7 +11,7 @@
         <header class="game__header">
             <h1>Быки и коровы</h1>
             <p class="game__rules">
-                Компьютер загадал 4 неповторяющиеся цифры.
+                Компьютер загадал 6 неповторяющиеся цифры.
                 Угадайте их! «Бык» — цифра на своём месте,
                 «корова» — цифра есть, но не на своём месте.
             </p>
@@ -22,8 +22,8 @@
                 type="text"
                 id="guess-input"
                 class="game__input"
-                placeholder="Введите 4 цифры"
-                maxlength="4"
+                placeholder="Введите 6 цифры"
+                maxlength="6"
                 autocomplete="off"
             >
             <button id="check-btn" class="game__btn game__btn--check">Проверить</button>
@@ -41,7 +41,7 @@
             <ul id="history-list" class="history"></ul>
         </section>
     </main>
-
+    <script src="gameLogic.js"></script>
     <script src="script.js" defer></script>
     
 </body>

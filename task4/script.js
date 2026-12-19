@@ -12,51 +12,17 @@ const historyList = document.getElementById('history-list');
 
 function generateSecretNumber() {
     const digits = [];
-    while (digits.length < 4) {
+    while (digits.length < 6) {
         const digit = Math.floor(Math.random() * 10);
         if (!digits.includes(digit)) {
             digits.push(digit);
         }
     }
+
     return digits;
 }
 
-function validateGuess(value) {
-    
-    if (value.length !== 4) {
-        return 'Нужно ввести ровно 4 цифры';
-    }
-    
-    if (!/^\d{4}$/.test(value)) {
-        return 'Можно вводить только цифры';
-    }
-    
-    const digits = value.split('');
-    const unique = new Set(digits);
-    if (unique.size !== 4) {
-        return 'Все цифры должны быть разными';
-    }
-    return null; 
-}
 
-function countBullsAndCows(guess, secret) {
-    let bulls = 0;
-    let cows = 0;
-
-    const guessNums = guess.map(function (d) {
-        return Number(d);
-    });
-
-    for (let i = 0; i < 4; i++) {
-        if (guessNums[i] === secret[i]) {
-            bulls++;
-        } else if (secret.includes(guessNums[i])) {
-            cows++;
-        }
-    }
-
-    return { bulls, cows };
-}
 
 function addAttempt(guess, bulls, cows) {
     attempts++;
@@ -64,7 +30,7 @@ function addAttempt(guess, bulls, cows) {
         guess: guess,
         bulls: bulls,
         cows: cows,
-        win: bulls === 4
+        win: cows >= 4
     });
     render();
 }
@@ -107,11 +73,11 @@ function handleCheck() {
     guessInput.value = '';
     guessInput.focus();
 
-    if (result.bulls === 4) {
+    if (result.cows >= 4) {
         gameOver = true;
         guessInput.disabled = true;
         checkBtn.disabled = true;
-        showError('Победа! Угадано за ' + attempts + ' попыток');
+        showError('Победа! Угадано за ' + attempts + ' попыток' + secretNumber);
     }
 }
 
